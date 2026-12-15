@@ -44,6 +44,33 @@ body {
   transform: translateY(0);
 }
 
+/* Header title is the hub link. theme.css `a { color }` beats shell.css :where()
+   rules, so the tap target, colour, and underline have to be set here. */
+h1.dx-title:has(> a.dx-title-link) {
+  overflow: visible;
+}
+
+a.dx-title-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: stretch;
+  box-sizing: border-box;
+  min-height: 44px;
+  max-width: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+a.dx-title-link:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+a.dx-title-link:focus-visible {
+  outline: 3px solid var(--dx-ring, currentColor);
+  outline-offset: 3px;
+}
+
 .dx-tabs {
   position: sticky;
   top: 56px;
